@@ -1,0 +1,31 @@
+---
+import '../styles/legal.css';
+import LegalFooter from './LegalFooter.astro';
+
+interface Props {
+  badge: string;
+  title: string;
+  updated: string;
+}
+
+const { badge, title, updated } = Astro.props;
+---
+
+<section class="legal-section">
+  <a href="/" class="back-link">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    Volver al inicio
+  </a>
+
+  <header class="legal-header">
+    <span class="badge">{badge}</span>
+    <h1>{title}</h1>
+    <p>Última actualización: {updated}</p>
+  </header>
+
+  <article class="legal-content">
+    <slot />
+  </article>
+
+  <LegalFooter />
+</section>
